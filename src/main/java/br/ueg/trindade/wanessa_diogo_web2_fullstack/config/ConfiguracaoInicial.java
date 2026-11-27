@@ -9,8 +9,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import br.ueg.trindade.wanessa_diogo_web2_fullstack.model.Curso;
 import br.ueg.trindade.wanessa_diogo_web2_fullstack.model.Permissao;
 import br.ueg.trindade.wanessa_diogo_web2_fullstack.model.Usuario;
+import br.ueg.trindade.wanessa_diogo_web2_fullstack.repository.CursoRepository;
 import br.ueg.trindade.wanessa_diogo_web2_fullstack.repository.PermissaoRepository;
 import br.ueg.trindade.wanessa_diogo_web2_fullstack.repository.UsuarioRepository;
 
@@ -21,7 +23,7 @@ public class ConfiguracaoInicial {
 
     @Bean
     CommandLineRunner carregarDados(UsuarioRepository usuarios,
-            PermissaoRepository permissoes, PasswordEncoder encoder) {
+            PermissaoRepository permissoes, CursoRepository cursos, PasswordEncoder encoder) {
         return args -> {
             Permissao admin = buscarOuCriarPermissao(permissoes, "ADMIN", "Acesso total");
             Permissao user = buscarOuCriarPermissao(permissoes, "USER", "Acesso comum");
@@ -38,6 +40,16 @@ public class ConfiguracaoInicial {
                     usuarios.save(usuario);
                 }
             });
+
+            // Cursos de exemplo para a demonstração (só quando o banco não tem nenhum)
+            if (cursos.count() == 0) {
+                cursos.save(new Curso("Programação Web II",
+                        "Desenvolvimento full stack com Spring Boot e React.", 80, "Braully Rocha"));
+                cursos.save(new Curso("Banco de Dados",
+                        "Modelagem relacional, SQL e normalização.", 60, "Maria Souza"));
+                cursos.save(new Curso("Engenharia de Software",
+                        "Requisitos, processos de desenvolvimento e testes.", 60, "Carlos Lima"));
+            }
         };
     }
 

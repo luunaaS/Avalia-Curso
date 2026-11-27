@@ -47,6 +47,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/login", "/error", "/h2-console/**").permitAll()
+                        // Imagem de capa é pública para poder ser usada direto em <img src>
+                        .requestMatchers(HttpMethod.GET, "/api/cursos/*/capa").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
