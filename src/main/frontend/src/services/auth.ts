@@ -5,6 +5,7 @@ const USUARIO = "usuario";
 export interface Sessao {
   token: string;
   nome: string;
+  username: string;
   permissoes: string[];
 }
 

@@ -38,9 +38,10 @@ public class AuthService {
                 .map(Permissao::getNome)
                 .toList();
 
-        return new LoginResposta(jwtUtil.gerarToken(usuario), usuario.getNome(), permissoes);
+        return new LoginResposta(jwtUtil.gerarToken(usuario), usuario.getNome(),
+                usuario.getUsername(), permissoes);
     }
 
-    public record LoginResposta(String token, String nome, List<String> permissoes) {
+    public record LoginResposta(String token, String nome, String username, List<String> permissoes) {
     }
 }
