@@ -9,6 +9,9 @@ import UsuarioDetailPage from "./pages/UsuarioDetailPage"
 import UsuarioPermissoesPage from "./pages/UsuarioPermissoesPage";
 import PermissoesPage from "./pages/PermissoesPage";
 import PermissaoDetailPage from "./pages/PermissaoDetailPage";
+import CursosPage from "./pages/CursosPage";
+import CursoDetailPage from "./pages/CursoDetailPage";
+import AvaliacoesPage from "./pages/AvaliacoesPage";
 import { obterToken } from "./services/auth";
 
 function RequireAuth({ children }: { children: ReactNode }) {
@@ -27,6 +30,9 @@ function App() {
         <Route path="/atribuir-permissoes" element={<UsuarioPermissoesPage />} />
         <Route path="permissoes" element={<PermissoesPage />} />
         <Route path="/permissoes/:id" element={<PermissaoDetailPage />} />
+        <Route path="/cursos" element={<CursosPage />} />
+        <Route path="/cursos/:id" element={<CursoDetailPage />} />
+        <Route path="/avaliacoes" element={<AvaliacoesPage />} />
         <Route path="*" element={<h1>Página não encontrada</h1>} />
       </Route>
     </Routes>
